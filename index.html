@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Brick Breaker — Neon Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <div class="game-wrapper">
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-block">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="hud-block center-hud">
+        <span class="hud-label">LEVEL</span>
+        <span class="hud-value" id="levelDisplay">1</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">LIVES</span>
+        <span class="hud-value" id="livesDisplay">❤️❤️❤️</span>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-container" id="canvasContainer">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Overlays -->
+      <div class="overlay" id="startScreen">
+        <div class="overlay-card">
+          <div class="game-logo">BRICK<span>BREAKER</span></div>
+          <p class="subtitle">Neon Edition</p>
+          <div class="controls-info">
+            <div class="ctrl-row"><span class="ctrl-icon">👆</span> Drag / tap to move</div>
+            <div class="ctrl-row"><span class="ctrl-icon">🖥️</span> Arrow keys to move</div>
+            <div class="ctrl-row"><span class="ctrl-icon">🚀</span> Tap canvas to launch</div>
+            <div class="ctrl-row"><kbd>P</kbd> Pause &nbsp;|&nbsp; <kbd>R</kbd> Restart</div>
+          </div>
+          <button class="btn-primary" id="startBtn">START GAME</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseScreen">
+        <div class="overlay-card">
+          <div class="pause-title">PAUSED</div>
+          <button class="btn-primary" id="resumeBtn">RESUME</button>
+          <button class="btn-secondary" id="restartFromPause">RESTART</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="levelScreen">
+        <div class="overlay-card">
+          <div class="level-title" id="levelTitle">LEVEL 2</div>
+          <p class="level-sub">Get Ready!</p>
+          <div class="level-bar-wrap"><div class="level-bar" id="levelBar"></div></div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverScreen">
+        <div class="overlay-card">
+          <div class="over-title">GAME OVER</div>
+          <p class="final-score">Score: <span id="finalScore">0</span></p>
+          <p class="final-level">Level: <span id="finalLevel">1</span></p>
+          <button class="btn-primary" id="playAgainBtn">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="winScreen">
+        <div class="overlay-card">
+          <div class="win-title">YOU WIN! 🎉</div>
+          <p class="win-sub">All levels cleared!</p>
+          <p class="final-score">Final Score: <span id="winScore">0</span></p>
+          <button class="btn-primary" id="winPlayAgainBtn">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile touch controls -->
+    <div class="touch-controls" id="touchControls">
+      <button class="touch-btn" id="leftBtn">◀</button>
+      <button class="touch-btn launch-btn" id="launchBtn">LAUNCH / PAUSE</button>
+      <button class="touch-btn" id="rightBtn">▶</button>
+    </div>
+
+    <!-- Power-up legend -->
+    <div class="powerup-legend">
+      <span class="pu-item"><span class="pu-dot expand"></span>Wide</span>
+      <span class="pu-item"><span class="pu-dot slow"></span>Slow</span>
+      <span class="pu-item"><span class="pu-dot multi"></span>Multi</span>
+      <span class="pu-item"><span class="pu-dot laser"></span>Laser</span>
+      <span class="pu-item"><span class="pu-dot shield"></span>Shield</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
